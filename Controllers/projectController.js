@@ -14,7 +14,7 @@ exports.addProject = async (req, res) => {
     const pictures = req.files ? req.files.map((file) => file.path) : [];
     const { title, description, technologies, link } = req.body;
 
-    if (!title || !description || !technologies || !link) {
+    if (!title || !description) {
       return res.status(400).json({ message: "Missing required fields" });
     }
 
@@ -29,7 +29,7 @@ exports.addProject = async (req, res) => {
       portfolio: portfolioId,
     }).save();
 
-    // Add the project ID to the portfolio's projects array
+   
     const updatedPortfolio = await Portfolio.findByIdAndUpdate(
       portfolioId,
       { $push: { projects: newProject._id } },
@@ -52,7 +52,6 @@ exports.addProject = async (req, res) => {
   }
 };
 
-// Update an existing project
 exports.updateProject = async (req, res) => {
   try {
     const { id } = req.params;
@@ -79,7 +78,7 @@ exports.updateProject = async (req, res) => {
   }
 };
 
-// Get project by ID
+
 exports.getProjectById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -120,7 +119,6 @@ exports.deleteProjectById = async (req, res) => {
       return res.status(404).json({ message: "Project not found" });
     }
 
-    // Remove the project from the portfolio
     await Portfolio.findByIdAndUpdate(deletedProject.portfolio, {
       $pull: { projects: id },
     });

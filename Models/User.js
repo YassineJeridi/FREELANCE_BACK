@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
-  role: { type: String, required: true, enum: ["Client", "Freelancer", "User"] },
+  role: { type: String, required: true, enum: ["Client", "Freelancer", "User"], default: "User"},
   bio: { type: String},
   contact: { type: String},
   picture: { type: String},
